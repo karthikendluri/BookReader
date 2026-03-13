@@ -1,0 +1,81 @@
+:root {
+  --ink: #1a0f0a;
+  --parchment: #f5edd8;
+  --parchment-dark: #e8d9b8;
+  --leather: #8b4513;
+  --leather-light: #a0522d;
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --cream: #faf6ee;
+  --shadow-warm: rgba(26, 15, 10, 0.4);
+  --text-dark: #2c1810;
+  --text-med: #5a3828;
+  --text-light: #8b6050;
+  --accent: #c9a84c;
+  --page-bg: #fdf8ef;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--ink);
+  color: var(--text-dark);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--parchment-dark); }
+::-webkit-scrollbar-thumb { background: var(--leather); border-radius: 2px; }
+
+/* Touch scroll regions */
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageFlipIn {
+  from { opacity: 0; transform: rotateY(-8deg) translateX(-10px); }
+  to { opacity: 1; transform: rotateY(0) translateX(0); }
+}
+
+@keyframes pageFlipOut {
+  from { opacity: 1; transform: rotateY(0); }
+  to { opacity: 0; transform: rotateY(8deg) translateX(10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+.animate-pulse { animation: pulse 2s ease infinite; }
+.animate-spin { animation: spin 1s linear infinite; }
